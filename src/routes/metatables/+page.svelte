@@ -31,17 +31,17 @@
 	A metatable is a plain table that tells Lua what to do when an operation on another table would fail. Classes, inheritance, operators and read-only tables are all built from it.
 </PageHeader>
 
-<main class="wrap">
-	<section id="lookup">
+<main id="main" class="wrap">
+	<section class="section" id="lookup">
 		<h2>How a key is looked up</h2>
 		<IndexLookup />
-		<div class="samples">
+		<div class="cards">
 			<Sample name="meta-default" title="Compute missing values" />
 			<Sample name="meta-readonly" title="Read-only table" />
 		</div>
 	</section>
 
-	<section id="classes">
+	<section class="section" id="classes">
 		<h2>Classes</h2>
 		<p class="intro">Lua has no class keyword. A class is a table of methods, and instances find those methods through <code>__index</code>.</p>
 		<Sample name="meta-class" title="A class" />
@@ -50,18 +50,18 @@
 		<Callout><p>The usual bug is forgetting <code>Dog.__index = Dog</code>. Methods then come back as nil, and calling one fails with “attempt to call a nil value”.</p></Callout>
 	</section>
 
-	<section id="operators">
+	<section class="section" id="operators">
 		<h2>Operators</h2>
 		<Sample name="meta-basic" title="A 2D vector" />
 	</section>
 
-	<section id="weak">
+	<section class="section" id="weak">
 		<h2>Weak tables</h2>
 		<p class="intro">Useful for caches and for attaching data to objects you don’t own, without keeping them alive.</p>
 		<Sample name="meta-weak" title="A cache that cleans up after itself" />
 	</section>
 
-	<section id="events">
+	<section class="section" id="events">
 		<h2>Every metamethod</h2>
 		<div class="ref">
 			<Table>

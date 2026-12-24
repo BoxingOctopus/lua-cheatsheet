@@ -19,9 +19,9 @@
 	You’ll mostly meet Lua inside something else, and the host picks the version. Check that first: many popular ones still run the 5.1 language, without integers or <code>//</code>. <a href={resolve('/versions')}>Versions</a> shows what’s missing.
 </PageHeader>
 
-<main class="wrap">
+<main id="main" class="wrap">
 	{#each hosts as h (h.name)}
-		<section id={h.name}>
+		<section class="section" id={h.name}>
 			<div class="split">
 				<div class="grid gap-2">
 					<h2>{h.title}</h2>
@@ -33,7 +33,7 @@
 			</div>
 		</section>
 	{/each}
-	<section id="luau">
+	<section class="section" id="luau">
 		<h2>And Roblox?</h2>
 		<p>Roblox uses Luau, a separate language that grew out of Lua 5.1. It adds types and keeps most of this cheat sheet working, but it leaves out <code>goto</code>, the bitwise operators and 64-bit integers. Its <a href="https://luau.org/compatibility" target="_blank" rel="noopener">compatibility page</a> has the full list.</p>
 	</section>

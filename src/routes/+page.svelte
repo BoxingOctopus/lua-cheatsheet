@@ -56,24 +56,24 @@ luarocks install lpeg   # install a package`;
 	<SectionLinks {links} />
 </StickyBar>
 
-<main class="wrap">
-	<section id="run" hidden={term !== ''}>
+<main id="main" class="wrap">
+	<section class="section" id="run" hidden={term !== ''}>
 		<SectionTitle title="Run it" index={0} total={links.length} />
 		<p class="intro"><i>Lua</i> is Portuguese for <i>moon</i>. The language comes from PUC-Rio, the Catholic university in Rio de Janeiro, and it’s a name rather than an acronym, so it isn’t written LUA.</p>
-		<div class="samples">
+		<div class="cards">
 			<CodeBlock title="Install" lang="shell" code={install} />
 			<CodeBlock title="Command line" lang="shell" code={run} />
 		</div>
 	</section>
 
 	{#each shown as s, i (s.id)}
-		<section id={s.id} hidden={s.rows.length + s.samples.length === 0}>
+		<section class="section" id={s.id} hidden={s.rows.length + s.samples.length === 0}>
 			<SectionTitle title={s.title} index={i + 1} total={links.length} />
 			{#if s.intro}<p class="intro">{@html s.intro}</p>{/if}
 			{#if s.diagram && !term}<s.diagram />{/if}
 			{#if s.rows.length}<RefTable rows={s.rows} />{/if}
 			{#if s.samples.length}
-				<div class="samples">
+				<div class="cards">
 					{#each s.samples as [name, title, wide] (name)}
 						<div class={{ wide }}><Sample {name} {title} /></div>
 					{/each}
