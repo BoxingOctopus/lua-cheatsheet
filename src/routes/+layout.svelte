@@ -2,7 +2,6 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { onMount } from 'svelte';
 	import { ThemeProvider, Navbar, NavBrand, Button, Dropdown, DropdownItem, Footer } from 'flowbite-svelte';
 	import { Menu, X } from '@lucide/svelte';
 	import ThemeToggle from '#lib/ThemeToggle.svelte';
@@ -12,10 +11,7 @@
 	let { children } = $props();
 	let menuOpen = $state(false);
 
-	// Prerendered with the build year, then corrected in the browser so it's always the current year.
-	let year = $state(new Date().getFullYear());
-	onMount(() => (year = new Date().getFullYear()));
-
+	const license = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 	const links = pages.map(([path, label]) => ({ href: resolve(path), label }));
 	const onNavy = 'border-white/30 bg-transparent text-white hover:bg-white/15 hover:text-white dark:border-white/30 dark:bg-transparent dark:text-white dark:hover:bg-white/15';
 </script>
@@ -58,7 +54,11 @@
 
 	<Footer class="mt-16 rounded-none border-t border-rule bg-transparent px-0 py-6 text-sm text-muted shadow-none md:block md:px-0 md:py-6 dark:border-rule dark:bg-transparent">
 		<div class="wrap grid gap-1.5">
-			<p><a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a> <span class="mx-1.5" aria-hidden="true">|</span> © {year} Boxing Octopus Creative. All rights reserved.</p>
+			<p><a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a></p>
+			<div class="flex flex-wrap items-center gap-x-4 gap-y-2 py-1.5">
+				<a class="shrink-0" href={license} target="_blank" rel="license noopener"><img src="/cc-by-nc-sa.svg" alt="Creative Commons BY-NC-SA 4.0" width="120" height="42" /></a>
+				<p>This guide is licensed under <a href={license} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. The Lua logo isn’t covered by that license.</p>
+			</div>
 			<p>An unofficial reference, not affiliated with <a href="https://www.lua.org/" target="_blank" rel="noopener">Lua.org</a> or PUC-Rio. Lua logo copyright © 1998 Lua.org, graphic design by Alexandre Nakonechnyj.</p>
 		</div>
 	</Footer>

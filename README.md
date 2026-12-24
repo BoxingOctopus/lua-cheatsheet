@@ -50,6 +50,13 @@ The short programs in `src/wild/` need their host application, so the script doe
 Import the repo in Vercel. It detects SvelteKit and needs no settings. Set `SITE_URL` to use a custom domain in
 canonical links and the sitemap; otherwise the production domain is used.
 
+## License
+
+[![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see `LICENSE`. The Lua logo isn't
+covered by it.
+
 ## Logo
 
 The Lua logo is copyright © 1998 Lua.org, graphic design by Alexandre Nakonechnyj, used under
