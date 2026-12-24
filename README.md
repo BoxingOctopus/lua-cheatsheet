@@ -58,4 +58,4 @@ The Lua logo is copyright © 1998 Lua.org, graphic design by Alexandre Nakonechn
 
 ---
 
-A [Boxing Octopus Creative](https://boxingoctop.us) Project.
+[A Boxing Octopus Creative Project](https://boxingoctop.us)
