@@ -54,8 +54,12 @@ canonical links and the sitemap; otherwise the production domain is used.
 
 [![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see `LICENSE`. The Lua logo isn't
-covered by it.
+- **Code samples** are under the MIT license, so you can paste them anywhere, work included; see `LICENSE-MIT`. That
+  covers the code shown on the pages: `src/samples/`, `src/wild/`, `src/c/`, the code in `src/lib/tables.js`, and the
+  short snippets written directly in the pages.
+- **Everything else**, including the text, diagrams and site code, is under
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see `LICENSE`.
+- **The Lua logo** isn't covered by either.
 
 ## Logo
 
