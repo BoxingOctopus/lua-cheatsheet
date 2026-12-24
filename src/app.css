@@ -3,6 +3,8 @@
 @import '@fontsource-variable/unbounded';
 @import '@fontsource-variable/instrument-sans';
 @import '@fontsource-variable/jetbrains-mono';
+/* The layout every cheat sheet site shares. In a layer, so Flowbite's utility classes override it. */
+@import './skeleton.css' layer(components);
 @source '../node_modules/flowbite-svelte/dist';
 
 /* Dark mode follows the site's theme toggle (data-theme on <html>), or the system setting
@@ -66,6 +68,19 @@
 }
 
 :root {
+  /* Shape and type, read by skeleton.css. The colours it reads are below. */
+  --radius: 8px;
+  --h1-font: 600 clamp(29px, 5.4vw, 50px)/1.12 var(--font-display);
+  --h1-track: -0.02em;
+  --h2-font: 500 28px/1.15 var(--font-display);
+  --brand-font: 500 15px/1 var(--font-display);
+  --brand-size-small: 14px;
+  --focus: var(--accent);
+  --nav-bg: var(--color-lua);
+  --nav-fg: #fafbff;
+  --slab: var(--code-bg);
+  --slab-fg: var(--fg);
+
   --bg: #eceef8;
   --surface: #fafbff;
   --fg: #11123a;
@@ -104,11 +119,7 @@
 @layer base {
   html { color-scheme: light; }
   [hidden] { display: none !important; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; }
-  h1, h2, h3 { text-wrap: balance; }
-  h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 5.4vw, 50px); line-height: 1.12; letter-spacing: -0.02em; }
-  h2 { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
-  h3 { font-weight: 600; font-size: 17px; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
   p { max-width: 68ch; text-wrap: pretty; }
   a { color: var(--accent); text-underline-offset: 3px; }
   a:not([class]) { text-decoration: underline; }
@@ -117,16 +128,14 @@
   code { font-size: 0.88em; }
   :not(pre) > code { background: color-mix(in srgb, var(--accent) 9%, transparent); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
   strong, b { font-weight: 600; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 
 @layer components {
-  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
 
   /* Navy band behind the nav and page title. The logo is only ever shown as published, so it
      sits on a pale full moon to stay readable on navy. */
   .band { background: var(--color-lua); color: #fafbff; }
-  .band :focus-visible { outline-color: var(--color-moon); }
+  .band, .site-header { --focus: var(--color-moon); }
   .band :not(pre) > code { background: rgb(255 255 255 / 0.14); }
   .band-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 56px; padding-block: 28px 52px; }
   .band-text { display: grid; gap: 16px; }
@@ -141,23 +150,14 @@
     .moon-plate.small { display: none; }
   }
 
-  /* Search bar and section links stick together (src/lib/StickyBar.svelte). */
-  .sticky-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
-  .toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
-  @media (max-width: 900px) {
-    .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  }
-
-  section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: 0; }
-  section > *, .samples > *, .split > * { min-width: 0; }
-  body:has(.sticky-bar) section { scroll-margin-top: calc(var(--sticky-h, 110px) - 20px); }
+  .split > * { min-width: 0; }
   .section-title { display: flex; align-items: center; gap: 12px; }
   .intro { color: var(--muted); }
 
-  .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
-  .samples > .wide { grid-column: 1 / -1; }
+  .chips a { display: inline-flex; align-items: center; gap: 6px; }
+
   .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; align-items: start; }
-  @media (max-width: 860px) { .samples, .split { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
 
   /* Reference tables: click a code cell to copy it. */
   .ref td.code { cursor: copy; }

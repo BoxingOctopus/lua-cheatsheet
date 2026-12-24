@@ -36,8 +36,8 @@
 	Lua looks familiar enough to trip you up. These are the surprises that cost the most time if you’re coming from JavaScript or Python.
 </PageHeader>
 
-<main class="wrap">
-	<section id="phrasebook">
+<main id="main" class="wrap">
+	<section class="section" id="phrasebook">
 		<h2>Phrasebook</h2>
 		<Table>
 			<TableHead><TableHeadCell>JavaScript</TableHeadCell><TableHeadCell>Python</TableHeadCell><TableHeadCell>Lua</TableHeadCell></TableHead>
@@ -53,15 +53,15 @@
 		</Table>
 	</section>
 
-	<section id="holes">
+	<section class="section" id="holes">
 		<h2>Lists with nil in them</h2>
 		<Holes />
 		<Sample name="g-holes" title="Keep lists free of nil" />
 	</section>
 
-	<section id="more">
+	<section class="section" id="more">
 		<h2>The rest</h2>
-		<div class="samples">
+		<div class="cards">
 			{#each gotchas as [name, title] (name)}<Sample {name} {title} />{/each}
 		</div>
 	</section>

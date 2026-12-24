@@ -18,13 +18,13 @@
 	Each 5.x release can break code written for the last one, which is why so many programs stay on an old version. The current release is 5.5.1, from August 2026. Lua 5.4.9 is the final 5.4.
 </PageHeader>
 
-<main class="wrap">
-	<section id="timeline">
+<main id="main" class="wrap">
+	<section class="section" id="timeline">
 		<h2>Release history</h2>
 		<Timeline />
 	</section>
 
-	<section id="matrix">
+	<section class="section" id="matrix">
 		<h2>What works where</h2>
 		<p class="intro">Each row was tested by running it on all six.</p>
 		<div class="matrix">
@@ -49,7 +49,7 @@
 		</div>
 	</section>
 
-	<section id="upgrade">
+	<section class="section" id="upgrade">
 		<h2>Moving from 5.4 to 5.5</h2>
 		<ul class="grid max-w-[68ch] list-disc gap-2 pl-5">
 			<li>You can’t assign to a <code>for</code> loop’s control variable any more. Copy it into a local first.</li>
@@ -61,7 +61,7 @@
 		<Sample name="varargs55" title="Named varargs" />
 	</section>
 
-	<section id="compat">
+	<section class="section" id="compat">
 		<h2>One file for every version</h2>
 		<Sample name="compat" title="Compatibility lines" />
 	</section>

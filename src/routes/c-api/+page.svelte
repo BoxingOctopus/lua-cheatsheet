@@ -35,26 +35,26 @@ lua5.4 -e 'print(require("vec").sum{1, 2, 3})'   # 6.0`;
 	Lua is a C library first and a command second. You can run scripts from your program, or write C functions that scripts call. Both sides trade values over a stack.
 </PageHeader>
 
-<main class="wrap">
-	<section id="embed">
+<main id="main" class="wrap">
+	<section class="section" id="embed">
 		<h2>Call Lua from C</h2>
 		<Embedding />
 		<Sample name="host.c" title="host.c" />
 		<CStack />
 	</section>
-	<section id="module">
+	<section class="section" id="module">
 		<h2>Call C from Lua</h2>
 		<p class="intro">Arguments arrive at positions 1, 2, 3. Push the results and return how many there are.</p>
 		<Sample name="vec.c" title="vec.c" />
 		<CodeBlock title="Build on Debian or Ubuntu" lang="shell" code={build} />
 		<Callout><p>On macOS, build modules with <code>-undefined dynamic_lookup</code>. Don’t link a module against the Lua library itself, because the program that loads it already has one.</p></Callout>
 	</section>
-	<section id="userdata">
+	<section class="section" id="userdata">
 		<h2>Give scripts a C object</h2>
 		<p class="intro">Full userdata is memory that Lua owns and frees. The metatable gives it methods and a type to check. This one needs Lua 5.4 or later.</p>
 		<Sample name="counter.c" title="counter.c" />
 	</section>
-	<section id="calls">
+	<section class="section" id="calls">
 		<h2>Everyday calls</h2>
 		<div class="ref">
 			<Table>
