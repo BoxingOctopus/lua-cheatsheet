@@ -12,7 +12,7 @@
 	let menuOpen = $state(false);
 
 	const license = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-	const mit = 'https://github.com/BoxingOctopus/lua-cheatsheet/blob/main/LICENSE-MIT';
+	const mit = resolve('/LICENSE-MIT.txt');
 	const links = pages.map(([path, label]) => ({ href: resolve(path), label }));
 	const onNavy = 'border-white/30 bg-transparent text-white hover:bg-white/15 hover:text-white dark:border-white/30 dark:bg-transparent dark:text-white dark:hover:bg-white/15';
 </script>
@@ -58,7 +58,7 @@
 			<p><a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a></p>
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2 py-1.5">
 				<a class="shrink-0" href={license} target="_blank" rel="license noopener"><img src="/cc-by-nc-sa.svg" alt="Creative Commons BY-NC-SA 4.0" width="120" height="42" /></a>
-				<p>This guide is licensed under <a href={license} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Code samples: <a href={mit} target="_blank" rel="license noopener">MIT</a>. The Lua logo isn’t covered by either license.</p>
+				<p>This guide is licensed under <a href={license} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Code samples: <a href={mit} target="_blank" rel="license">MIT</a>. The Lua logo isn’t covered by either license.</p>
 			</div>
 			<p>An unofficial reference, not affiliated with <a href="https://www.lua.org/" target="_blank" rel="noopener">Lua.org</a> or PUC-Rio. Lua logo copyright © 1998 Lua.org, graphic design by Alexandre Nakonechnyj.</p>
 		</div>
