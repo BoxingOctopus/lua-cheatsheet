@@ -1,0 +1,218 @@
+/* Shared styles: Tailwind CSS v4 + Flowbite Svelte, in the Lua logo's navy plus a pale moonlight. */
+@import 'tailwindcss';
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@source '../node_modules/flowbite-svelte/dist';
+
+/* Dark mode follows the site's theme toggle (data-theme on <html>), or the system setting
+   when no choice is saved. Flowbite's dark: classes use this too. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/* Flowbite builds every component from white, gray and primary, so those are remapped here. */
+@theme {
+  --font-sans: 'Instrument Sans Variable', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Unbounded Variable', 'Instrument Sans Variable', sans-serif;
+
+  --color-white: #fafbff;
+  --color-gray-50: #f3f4fc;
+  --color-gray-100: #e6e8f6;
+  --color-gray-200: #cfd3ea;
+  --color-gray-300: #b4badc;
+  --color-gray-400: #a3a9d8;
+  --color-gray-500: #5b6090;
+  --color-gray-600: #3a3f8c;
+  --color-gray-700: #2a2d74;
+  --color-gray-800: #101150;
+  --color-gray-900: #080935;
+  --color-gray-950: #050624;
+
+  --color-primary-50: #eeeefc;
+  --color-primary-100: #dcdcf8;
+  --color-primary-200: #bcbcf0;
+  --color-primary-300: #f4eec6;
+  --color-primary-400: #f4eec6;
+  --color-primary-500: #3c3cc0;
+  --color-primary-600: #000080;
+  --color-primary-700: #000080;
+  --color-primary-800: #000066;
+  --color-primary-900: #00004d;
+
+  --color-lua: #000080; /* the logo's navy */
+  --color-moon: #f4eec6;
+}
+
+/* Theme-aware tokens as utilities: bg-page, bg-surface, text-fg, text-muted, border-rule, … */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-code: var(--code-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+}
+
+:root {
+  --bg: #eceef8;
+  --surface: #fafbff;
+  --fg: #11123a;
+  --muted: #50557f;
+  --rule: #cfd3ea;
+  --accent: #000080;
+  --code-bg: #f3f4fc;
+  --warn: #9a3412;
+  --warn-bg: #f9e7dc;
+  --result-bg: #f4eec6;
+  --result-fg: #33300f;
+  /* Syntax highlighting */
+  --hl-kw: #000080;
+  --hl-fn: #6b2a8f;
+  --hl-str: #1d6a3a;
+  --hl-num: #a3400a;
+  --hl-op: #50557f;
+  --hl-com: #5f6590;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #080935; --surface: #101150; --fg: #e6e8fa; --muted: #a9afdc; --rule: #2a2d74;
+    --accent: #f4eec6; --code-bg: #0c0d43; --warn: #ffb48a; --warn-bg: #35174a; color-scheme: dark;
+    --result-bg: #2c2d5e; --result-fg: #f4eec6;
+    --hl-kw: #a9b4ff; --hl-fn: #e2b1f5; --hl-str: #93dcae; --hl-num: #ffb98f; --hl-op: #a9afdc; --hl-com: #979dcf;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #080935; --surface: #101150; --fg: #e6e8fa; --muted: #a9afdc; --rule: #2a2d74;
+  --accent: #f4eec6; --code-bg: #0c0d43; --warn: #ffb48a; --warn-bg: #35174a; color-scheme: dark;
+  --result-bg: #2c2d5e; --result-fg: #f4eec6;
+  --hl-kw: #a9b4ff; --hl-fn: #e2b1f5; --hl-str: #93dcae; --hl-num: #ffb98f; --hl-op: #a9afdc; --hl-com: #979dcf;
+}
+
+/* Element defaults. In a layer, so Flowbite's utility classes override them. */
+@layer base {
+  html { color-scheme: light; }
+  [hidden] { display: none !important; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 5.4vw, 50px); line-height: 1.12; letter-spacing: -0.02em; }
+  h2 { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  h3 { font-weight: 600; font-size: 17px; }
+  p { max-width: 68ch; text-wrap: pretty; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:not([class]) { text-decoration: underline; }
+  /* Lua is full of ~=, --, .. and ::, so keep the font from joining them. */
+  code, pre, .mono { font-family: var(--font-mono); font-variant-ligatures: none; }
+  code { font-size: 0.88em; }
+  :not(pre) > code { background: color-mix(in srgb, var(--accent) 9%, transparent); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  strong, b { font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+
+  /* Navy band behind the nav and page title. The logo is only ever shown as published, so it
+     sits on a pale full moon to stay readable on navy. */
+  .band { background: var(--color-lua); color: #fafbff; }
+  .band :focus-visible { outline-color: var(--color-moon); }
+  .band :not(pre) > code { background: rgb(255 255 255 / 0.14); }
+  .band-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 56px; padding-block: 28px 52px; }
+  .band-text { display: grid; gap: 16px; }
+  .band-text p { color: #d5d8f5; max-width: 58ch; font-size: 17px; }
+  .band-text a { color: var(--color-moon); }
+  .moon-plate { display: grid; place-items: center; border-radius: 50%; background: var(--color-moon); aspect-ratio: 1; width: clamp(150px, 25vw, 270px); }
+  .moon-plate.small { width: clamp(96px, 14vw, 140px); }
+  .moon-plate img { width: 68%; height: auto; display: block; }
+  @media (max-width: 640px) {
+    .band-head { grid-template-columns: minmax(0, 1fr); padding-block: 12px 32px; }
+    .moon-plate { order: -1; width: 128px; }
+    .moon-plate.small { display: none; }
+  }
+
+  /* Search bar and section links stick together (src/lib/StickyBar.svelte). */
+  .sticky-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
+  @media (max-width: 900px) {
+    .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  }
+
+  section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: 0; }
+  section > *, .samples > *, .split > * { min-width: 0; }
+  body:has(.sticky-bar) section { scroll-margin-top: calc(var(--sticky-h, 110px) - 20px); }
+  .section-title { display: flex; align-items: center; gap: 12px; }
+  .intro { color: var(--muted); }
+
+  .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .samples > .wide { grid-column: 1 / -1; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; align-items: start; }
+  @media (max-width: 860px) { .samples, .split { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Reference tables: click a code cell to copy it. */
+  .ref td.code { cursor: copy; }
+  .ref td.code button { display: block; width: 100%; text-align: left; cursor: copy; border-radius: 4px; }
+  .ref td code { background: none; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ref td.code:hover code { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+  .ref td.desc code { background: color-mix(in srgb, var(--accent) 9%, transparent); padding: 1px 5px; }
+  .ref td, .ref th { vertical-align: top; }
+  main table tbody tr { border-color: var(--rule) !important; }
+  .result { display: inline-block; background: var(--result-bg); color: var(--result-fg); border-radius: 4px; padding: 0 6px; font-family: var(--font-mono); font-variant-ligatures: none; font-size: 0.88em; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+  @media (max-width: 640px) {
+    .ref table, .ref tbody, .ref tr, .ref td { display: block; width: auto !important; }
+    .ref thead { display: none; }
+    .ref td { padding-block: 0 !important; }
+    .ref td + td { padding-top: 6px !important; }
+    .ref td:empty { display: none; }
+    .ref tr { padding-block: 12px; }
+  }
+
+  .matrix td, .matrix th { text-align: center; }
+  .matrix td:first-child, .matrix th:first-child { text-align: left; }
+  /* Phones: put each feature's name above the versions that have it, so they all fit without scrolling. */
+  @media (max-width: 640px) {
+    .matrix table { font-size: 13px; }
+    .matrix tbody tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .matrix td:first-child { grid-column: 1 / -1; }
+    .matrix thead { display: none; }
+    .matrix td, .matrix th { min-height: 34px; padding-inline: 4px !important; }
+    .matrix td:first-child { padding-inline: 16px !important; padding-bottom: 0 !important; }
+  }
+
+  /* Diagrams (src/lib/diagrams). Colours come from the theme, so they work in both modes. */
+  .dg { display: block; width: 100%; height: auto; }
+  .dg text { fill: var(--fg); font-family: var(--font-mono); font-variant-ligatures: none; font-size: 13px; }
+  .dg .t { font-family: var(--font-sans); font-size: 13px; fill: var(--muted); }
+  .dg .b { font-weight: 700; }
+  .dg .mid { text-anchor: middle; }
+  .dg .end { text-anchor: end; }
+  .dg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.25; }
+  .dg .tint { fill: var(--code-bg); stroke: var(--rule); }
+  .dg .hot { fill: var(--color-moon); stroke: var(--accent); stroke-width: 1.25; }
+  .dg .ink { fill: #11123a; }
+  .dg .solid { fill: var(--accent); stroke: none; }
+  .dg .line { fill: none; stroke: var(--accent); stroke-width: 1.5; marker-end: url(#arrow); }
+  .dg .plain { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+  .dg .dash { stroke-dasharray: 4 4; }
+
+  /* Syntax highlighting tokens (see src/lib/highlight.js) */
+  .hl-kw { color: var(--hl-kw); font-weight: 700; }
+  .hl-fn { color: var(--hl-fn); }
+  .hl-str { color: var(--hl-str); }
+  .hl-num { color: var(--hl-num); }
+  .hl-op { color: var(--hl-op); }
+  .hl-com { color: var(--hl-com); font-style: italic; }
+  .hl-res { background: var(--result-bg); color: var(--result-fg); border-radius: 4px; padding: 1px 6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
