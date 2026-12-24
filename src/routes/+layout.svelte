@@ -58,7 +58,7 @@
 
 	<Footer class="mt-16 rounded-none border-t border-rule bg-transparent px-0 py-6 text-sm text-muted shadow-none md:block md:px-0 md:py-6 dark:border-rule dark:bg-transparent">
 		<div class="wrap grid gap-1.5">
-			<p>A <a href="https://boxingoctop.us" target="_blank" rel="noopener">Boxing Octopus Creative</a> project. Copyright {year}. All rights reserved.</p>
+			<p>A <a href="https://boxingoctop.us" target="_blank" rel="noopener">Boxing Octopus Creative</a> Project. © {year} Boxing Octopus Creative. All rights reserved.</p>
 			<p>An unofficial reference, not affiliated with <a href="https://www.lua.org/" target="_blank" rel="noopener">Lua.org</a> or PUC-Rio. Lua logo copyright © 1998 Lua.org, graphic design by Alexandre Nakonechnyj.</p>
 		</div>
 	</Footer>
