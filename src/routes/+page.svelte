@@ -1,4 +1,5 @@
 <script>
+	import About from '#lib/About.svelte';
 	import PageHeader from '#lib/PageHeader.svelte';
 	import Seo from '#lib/Seo.svelte';
 	import StickyBar from '#lib/StickyBar.svelte';
@@ -8,6 +9,7 @@
 	import CodeBlock from '#lib/CodeBlock.svelte';
 	import RefTable from '#lib/RefTable.svelte';
 	import Sample from '#lib/Sample.svelte';
+	import { about } from '#lib/about.js';
 	import { sections } from '#lib/sections.js';
 	import { sources } from '#lib/samples.js';
 	import { resolve } from '$app/paths';
@@ -31,7 +33,7 @@
 	);
 	let count = $derived(shown.reduce((n, s) => n + s.samples.length + s.rows.length, 0));
 
-	const links = /** @type {Array<[string, string]>} */ ([['run', 'Run it'], ...sections.map((s) => [s.id, s.title])]);
+	const links = /** @type {Array<[string, string]>} */ ([['what-and-why', 'What & why'], ['run', 'Run it'], ...sections.map((s) => [s.id, s.title])]);
 	const install = `# macOS
 brew install lua luarocks
 
@@ -57,8 +59,13 @@ luarocks install lpeg   # install a package`;
 </StickyBar>
 
 <main id="main" class="wrap">
+	<section class="section" id="what-and-why" hidden={term !== ''}>
+		<SectionTitle title={about.title} index={0} total={links.length} />
+		<About />
+	</section>
+
 	<section class="section" id="run" hidden={term !== ''}>
-		<SectionTitle title="Run it" index={0} total={links.length} />
+		<SectionTitle title="Run it" index={1} total={links.length} />
 		<p class="intro"><i>Lua</i> is Portuguese for <i>moon</i>. The language comes from PUC-Rio, the Catholic university in Rio de Janeiro, and it’s a name rather than an acronym, so it isn’t written LUA.</p>
 		<div class="cards">
 			<CodeBlock title="Install" lang="shell" code={install} />
@@ -68,7 +75,7 @@ luarocks install lpeg   # install a package`;
 
 	{#each shown as s, i (s.id)}
 		<section class="section" id={s.id} hidden={s.rows.length + s.samples.length === 0}>
-			<SectionTitle title={s.title} index={i + 1} total={links.length} />
+			<SectionTitle title={s.title} index={i + 2} total={links.length} />
 			{#if s.intro}<p class="intro">{@html s.intro}</p>{/if}
 			{#if s.diagram && !term}<s.diagram />{/if}
 			{#if s.rows.length}<RefTable rows={s.rows} />{/if}
